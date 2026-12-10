@@ -1,60 +1,285 @@
----
-title: What's That Game Called
-emoji: 🎲
-colorFrom: indigo
-colorTo: pink
-sdk: gradio
-sdk_version: 6.33.0
-app_file: app.py
-pinned: false
-short_description: Find a board game from a vague description using RAG
----
+☕ Coffee Barista — Learn Spring AI by Building an AI Application
 
-# 🎲 What's That Game Called?
+Your mood. Your coffee. Powered by Generative AI.
 
-An AI-powered board game finder that demonstrates **Retrieval-Augmented Generation (RAG)**.
-Describe a game you remember, and the app retrieves matching games from a curated
-knowledge base of 34 games played in India, then asks an LLM to explain its pick.
+🎯 MAIN LEARNING AGENDA: SPRING AI
 
-```
-games.json ──► Embeddings ──► Retrieval ──► Context Augmentation ──► LLM Response
- (Step 1)       (Step 2)       (Step 3)          (Step 4)              (Step 5)
-```
+This hands-on project focuses on understanding Spring AI and how Java applications interact with Large Language Models (LLMs).
 
-## Files
+Coffee Barista is the practical application we build to explore Spring AI, integrate Google Gemini, experiment with prompts, and develop an AI-powered application using Java.
 
-| File | Purpose |
-|---|---|
-| `app.py` | The whole RAG pipeline + Gradio UI, with each step labelled STEP 1-5 |
-| `games.json` | The knowledge base: one record per game |
-| `requirements.txt` | Python packages |
+⸻
 
-## Deploy on Hugging Face Spaces
+🎯 1. What Will You Learn?
 
-1. Go to https://huggingface.co/new-space, choose **Gradio** as the SDK and **CPU basic (free)** hardware.
-2. Upload `app.py`, `games.json`, `requirements.txt` and this `README.md` (Files → Add file → Upload files).
-3. Create a token at https://huggingface.co/settings/tokens (type **Read** is enough; it needs the
-   "Make calls to Inference Providers" permission if you create a fine-grained token).
-4. In the Space go to **Settings → Variables and secrets → New secret**, name it `HF_TOKEN`, paste the token.
-5. The Space rebuilds automatically. The first start takes 2-3 minutes while the embedding model downloads.
+Spring AI is the central focus of this project.
 
-Without the `HF_TOKEN` secret the app still runs: Steps 1-4 work and the answer comes from the
-top retrieved game instead of the LLM. That is a nice way to show students what the LLM adds.
+You will learn:
 
-**Change the LLM:** add a Space *variable* (not a secret) called `LLM_MODEL`, e.g.
-`meta-llama/Llama-3.1-8B-Instruct` or `HuggingFaceH4/zephyr-7b-beta`.
+* What Spring AI is and why Java developers need it.
+* How Spring AI integrates with Spring Boot.
+* How to connect Google Gemini to a Java application.
+* How to use Spring AI’s ChatClient.
+* How system prompts and user prompts work.
+* How to send dynamic user inputs to an LLM.
+* How to receive AI-generated responses.
+* How to expose AI functionality through REST APIs.
+* How to build applications powered by Generative AI.
 
-## Run locally
+☕ 2. What Are We Building?
 
-```bash
-pip install -r requirements.txt
-export HF_TOKEN=hf_xxx      # optional
-python app.py
-```
+Coffee Barista is an AI-powered coffee recommendation application.
 
-## Classroom exercises
+Users select their mood and coffee temperature preference. Google Gemini generates a personalised coffee recommendation through Spring AI.
 
-1. Untick **Use RAG** and compare the answer with and without retrieved context.
-2. Move the **top-k** slider from 1 to 8 and watch the prompt in *Behind the scenes* grow.
-3. Add a new game to `games.json` and ask about it.
-4. Swap `EMBEDDING_MODEL` for `sentence-transformers/all-mpnet-base-v2` and compare the similarity scores.
+Example inputs:
+
+* Sleepy + Hot
+* Happy + Cold
+* Stressed + Any
+* Energetic + Cold
+
+🧠 3. Application Architecture
+
+       USER INPUT
+     Mood + Temperature
+             |
+             v
+          FRONTEND
+       HTML + JavaScript
+             |
+             v
+         SPRING BOOT
+       REST CONTROLLER
+             |
+             v
+          SPRING AI
+          ChatClient
+             |
+             v
+        GOOGLE GEMINI
+             LLM
+             |
+             v
+      AI-GENERATED RECIPE
+             |
+             v
+       FRONTEND DISPLAY
+
+🛠️ 4. Technology Stack
+
+Technology	Purpose
+Java 24	Backend programming
+Spring Boot 4.2.0	Application framework
+Spring AI 2.0.0	Main learning focus: AI integration
+Google Gemini	Large Language Model
+Maven	Dependency management
+HTML, CSS, JavaScript	Frontend
+REST API	Frontend-backend communication
+
+💻 5. Prerequisites
+
+You need:
+
+* macOS or Windows laptop
+* Java JDK 24
+* Git
+* VS Code or IntelliJ IDEA
+* Internet connection
+* Google Gemini API key
+
+No Node.js, Python, Docker or database is required.
+
+🚀 6. Getting Started
+
+Step 1 — Clone the Repository
+
+git clone https://github.com/BytesofSurajm/coffee-barista.git
+cd coffee-barista
+
+Step 2 — Get Your Gemini API Key
+
+1. Visit Google AI Studio.
+2. Sign in with your Google account.
+3. Create an API key.
+4. Copy and keep it private.
+
+⚠️ Security: Every student must use their own API key. Never upload API keys to GitHub or share them publicly.
+
+Step 3 — Configure Your API Key
+
+macOS — Terminal
+
+export GOOGLE_API_KEY="YOUR_GEMINI_API_KEY"
+
+Windows — PowerShell
+
+$env:GOOGLE_API_KEY="YOUR_GEMINI_API_KEY"
+
+Replace the placeholder with your actual API key.
+
+Step 4 — Verify Application Configuration
+
+Open:
+
+src/main/resources/application.properties
+
+It should contain:
+
+spring.ai.google.genai.api-key=${GOOGLE_API_KEY}
+spring.ai.google.genai.chat.model=gemini-3.5-flash-lite
+
+Never hardcode your API key in this file.
+
+Step 5 — Run the Application
+
+macOS
+
+chmod +x mvnw
+./mvnw spring-boot:run
+
+Windows — PowerShell
+
+.\mvnw.cmd spring-boot:run
+
+Wait until Spring Boot starts successfully. Keep the terminal running.
+
+Step 6 — Open the Application
+
+Visit:
+
+http://localhost:8080/
+
+Select your mood, choose a temperature preference and click Brew My Coffee.
+
+Your AI Barista is ready! ☕
+
+🔍 7. Explore Spring AI — The Heart of This Project
+
+Open:
+
+src/main/java/com/demo/coffee/CoffeeController.java
+
+Find the following implementation:
+
+private final ChatClient chatClient;
+public CoffeeController(ChatClient.Builder builder) {
+    this.chatClient = builder.build();
+}
+
+This is where Spring AI’s ChatClient is created.
+
+Explore the AI interaction:
+
+return chatClient.prompt()
+        .system("""
+            You are Coffee Barista, a funny and creative
+            Bengaluru coffee expert.
+            Recommend one unique coffee based on the
+            customer's mood and temperature preference.
+            """)
+        .user("""
+            Customer mood: %s
+            Coffee preference: %s
+            """.formatted(mood, temperature))
+        .call()
+        .content();
+
+Understand the Spring AI Components
+
+Component	Purpose
+ChatClient	Interface for interacting with the AI model
+prompt()	Starts building an AI request
+system()	Defines the AI assistant’s behaviour
+user()	Sends the user’s input
+call()	Executes the model interaction
+content()	Retrieves the generated response
+
+This is the most important part of the project. Understand how Spring AI connects your Java application to Gemini.
+
+🧪 8. Hands-On Spring AI Challenges
+
+After successfully running the application, try these:
+
+Challenge	Learning Concept
+Change the barista’s personality	System prompts
+Add more mood options	Dynamic user prompts
+Add dietary preferences	Context-aware prompting
+Improve coffee recommendations	Prompt engineering
+Return structured recipe information	Structured output
+Build a coffee FAQ assistant	Conversational AI
+
+📚 9. Learning Outcomes
+
+By completing this project, you will understand:
+
+1. Spring AI fundamentals.
+2. Spring AI integration with Spring Boot.
+3. Google Gemini configuration.
+4. Spring AI ChatClient.
+5. System prompts and user prompts.
+6. Dynamic input handling.
+7. AI-generated responses in Java.
+8. REST API integration.
+9. Building a complete Generative AI application.
+
+📁 10. Project Structure
+
+coffee-barista/
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/demo/coffee/
+│       │       ├── CoffeeApplication.java
+│       │       └── CoffeeController.java
+│       │
+│       └── resources/
+│           ├── application.properties
+│           └── static/
+│               └── index.html
+│
+├── pom.xml
+├── mvnw
+├── mvnw.cmd
+└── README.md
+
+🐛 11. Common Issues
+
+Issue	What to Check
+Java not recognised	Check Java 24 installation
+API key error	Verify GOOGLE_API_KEY
+Port 8080 occupied	Check which application is using the port
+Application not opening	Check Spring Boot startup logs
+Gemini request failing	Check API key, model access and quota
+
+🌟 12. Where Can You Go Next?
+
+The Spring AI concepts explored here can be applied to:
+
+* AI chatbots
+* Document question-answering systems
+* AI research assistants
+* Intelligent business applications
+* Customer support assistants
+* AI-powered recommendation systems
+
+Coffee Barista is just the beginning!
+
+⸻
+
+☕ Final Thought
+
+Don’t just learn how to call an AI API. Learn how to build AI-powered applications using Spring AI.
+
+Understand the framework. Experiment with prompts. Explore the code. Build something of your own.
+
+Learn Spring AI. Build with Java. Create with Generative AI. 🚀
+
+⸻
+
+Project: Coffee Barista
+Main Learning Agenda: Spring AI
+LLM: Google Gemini
+Backend: Java + Spring Boot
+Repository: https://github.com/BytesofSurajm/coffee-barista
